@@ -76,6 +76,59 @@ nav {
   -webkit-backdrop-filter: saturate(160%) blur(14px);
   border-bottom: 1px solid rgba(79,43,168,.08);
 }
+
+/* Hamburger button - hidden on desktop */
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: #4F2BA8;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+/* Mobile navigation */
+@media (max-width: 700px) {
+
+    nav {
+        height: auto;
+        padding: 15px 5%;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        position: relative;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: #FFFFFF;
+        flex-direction: column;
+        gap: 0;
+        padding: 10px 5%;
+        box-shadow: 0 8px 20px rgba(79, 43, 168, 0.12);
+        z-index: 1000;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-links a {
+        padding: 13px 10px;
+        width: 100%;
+        font-size: 14px;
+        border-bottom: 1px solid #F0EBFA;
+    }
+}
+
 nav.container { margin: 0; }
 .logo { font-size: 22px; font-weight: 800; color: var(--purple); letter-spacing: -.5px; text-decoration: none; }
 nav a { text-decoration: none; color: var(--ink); font-size: 14px; font-weight: 600; }
@@ -375,9 +428,16 @@ footer { padding: 30px 20px 40px; text-align: center; color: var(--muted); font-
 
 <body>
 
-<nav class="container">
-  <a href="#" class="logo">Banu S.</a>
-  <div class="nav-links">
+<nav>
+    <a href="#" class="logo">Banu S.</a>
+
+    <button class="menu-toggle" id="menuToggle"
+            aria-label="Open navigation menu"
+            aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+    </button>
+
+    <div class="nav-links" id="navLinks">
         <a href="#about">About</a>
         <a href="#products">Products</a>
         <a href="#experience">Experience</a>
@@ -386,6 +446,18 @@ footer { padding: 30px 20px 40px; text-align: center; color: var(--muted); font-
         <a href="#contact">Contact</a>
     </div>
 </nav>
+
+<!--<nav class="container">-->
+<!--  <a href="#" class="logo">Banu S.</a>-->
+<!--  <div class="nav-links">-->
+<!--        <a href="#about">About</a>-->
+<!--        <a href="#products">Products</a>-->
+<!--        <a href="#experience">Experience</a>-->
+<!--        <a href="#services">Services</a>-->
+<!--        <a href="#technical">Technical Capabilities</a>-->
+<!--        <a href="#contact">Contact</a>-->
+<!--    </div>-->
+<!--</nav>-->
 
 <header class="hero">
   <div class="container">
@@ -613,6 +685,29 @@ footer { padding: 30px 20px 40px; text-align: center; color: var(--muted); font-
 <footer>
   © 2026 Banu S. · Independent Founder & Product Creator
 </footer>
+<script>
 
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+menuToggle.addEventListener("click", function () {
+    const isOpen = navLinks.classList.toggle("active");
+
+    menuToggle.innerHTML = isOpen
+        ? '<i class="fa-solid fa-xmark"></i>'
+        : '<i class="fa-solid fa-bars"></i>';
+
+    menuToggle.setAttribute("aria-expanded", isOpen);
+});
+
+navLinks.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", function () {
+        navLinks.classList.remove("active");
+        menuToggle.innerHTML = '<i class="fa-solid fa-bars"></i>';
+        menuToggle.setAttribute("aria-expanded", "false");
+    });
+});
+
+</script>
 </body>
 </html>
